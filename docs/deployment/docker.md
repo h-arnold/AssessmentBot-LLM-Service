@@ -83,7 +83,7 @@ The `docker-compose.yml` file defines three services:
 
 ### Environment Variables
 
-The application is configured via environment variables defined in the `.env` file. Key variables include `NODE_ENV`, `API_KEYS`, `MISTRAL_API_KEY`, and `LOG_LEVEL`. The default models use Mistral Small; `GEMINI_API_KEY` is needed only when a configured model routes to Gemini. Refer to `.env.example` for a full list.
+The application is configured via environment variables defined in the `.env` file. Key variables include `NODE_ENV`, `API_KEYS`, `MISTRAL_API_KEY`, and `LOG_LEVEL`. The default models use Mistral 5 (`mistral-5-nano` for text/tables and `mistral-5-flash` for images); `GEMINI_API_KEY` is needed only when a configured model routes to Gemini. Refer to `.env.example` for a full list.
 
 ### Caddy Configuration
 

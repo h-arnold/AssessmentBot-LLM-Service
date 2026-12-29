@@ -70,7 +70,7 @@ on:
 
 The default CI workflow runs mocked E2E tests and does not require real provider API keys. Configure provider keys only when a workflow runs live or integration tests against the corresponding API. The workflows use the following secrets when applicable:
 
-- **`MISTRAL_API_KEY`**: A valid API key for Mistral, required when a live test or integration routes to Mistral (including the default Mistral Small models).
+- **`MISTRAL_API_KEY`**: A valid API key for Mistral, required when a live test or integration routes to Mistral (including the default Mistral 5 models).
 - **`GEMINI_API_KEY`**: A valid API key for Gemini, required when a live test or integration routes to Gemini, such as the Gemini live E2E suite (`npm run test:e2e:live`).
 - **`SONAR_TOKEN`**: A token for authenticating with SonarCloud in the SonarQube workflow.
 

@@ -6,18 +6,6 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigService, Config } from '../config/config.service.js';
 import { ApiKeyService } from './api-key.service.js';
 
-/**
- * Logger narrowed to the mock shape returned by {@link configureMockLogger},
- * exposing `mock` on each method for assertions.
- */
-type MockLogger = {
-  log: ReturnType<typeof vi.fn>;
-  error: ReturnType<typeof vi.fn>;
-  warn: ReturnType<typeof vi.fn>;
-  debug: ReturnType<typeof vi.fn>;
-  verbose: ReturnType<typeof vi.fn>;
-};
-
 const PREFIX = 'abt_';
 
 // Generate two valid configured keys deterministically at module scope.
@@ -98,6 +86,18 @@ function configureMockLogger(): {
 }
 
 describe('ApiKeyService', () => {
+  /**
+   * Logger narrowed to the mock shape returned by {@link configureMockLogger},
+   * exposing `mock` on each method for assertions.
+   */
+  type MockLogger = {
+    log: ReturnType<typeof vi.fn>;
+    error: ReturnType<typeof vi.fn>;
+    warn: ReturnType<typeof vi.fn>;
+    debug: ReturnType<typeof vi.fn>;
+    verbose: ReturnType<typeof vi.fn>;
+  };
+
   let service: ApiKeyService;
   let logger: MockLogger;
 

@@ -28,8 +28,8 @@ describe('AssessorController (e2e-live-mistral)', () => {
 
   beforeAll(async () => {
     app = await startApp(logFilePath, {
-      DEFAULT_TEXT_TABLE_MODEL: 'mistral-small-latest',
-      DEFAULT_IMAGE_MODEL: 'mistral-small-latest',
+      DEFAULT_TEXT_TABLE_MODEL: 'mistral-5-nano',
+      DEFAULT_IMAGE_MODEL: 'mistral-5-flash',
     });
 
     // Load test data asynchronously

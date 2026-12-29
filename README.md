@@ -16,7 +16,7 @@ See the **[documentation hub](./docs/README.md)** for architecture, development,
 
 - **Stateless Design**: No user data or session information is stored on the server, ensuring privacy and scalability.
 - **Modular Architecture**: Built with NestJS, following SOLID principles for a clean, maintainable, and scalable codebase.
-- **LLM Integration**: Abstracted service layer for interacting with LLMs, using Mistral Small by default with Google Gemini also supported.
+- **LLM Integration**: Abstracted service layer for interacting with LLMs, using Mistral 5 default models with Google Gemini also supported.
 - **Robust Validation**: All inputs are strictly validated using Zod for enhanced security and type safety.
 - **Comprehensive Testing**: Adheres to Test-Driven Development (TDD) with a full suite of unit, integration, and E2E tests.
 - **Containerised**: Ships with Docker and Docker Compose configurations for easy development and production deployment.
@@ -63,7 +63,7 @@ Run the backend locally with Docker Compose (recommended) or Node.js directly.
    cp .env.example .env
    ```
 
-3. **Add your keys.** The default Mistral Small models require `MISTRAL_API_KEY` and at least one `API_KEYS`. Add `GEMINI_API_KEY` only when configuring a Gemini model. See the [provider API-key guide](./docs/auth/provider-api-keys.md) before using real student data.
+3. **Add your keys.** The default Mistral 5 models require `MISTRAL_API_KEY` and at least one `API_KEYS`. Add `GEMINI_API_KEY` only when configuring a Gemini model. See the [provider API-key guide](./docs/auth/provider-api-keys.md) before using real student data.
 
 ### 2. Start with Docker Compose
 

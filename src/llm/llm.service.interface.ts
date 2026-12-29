@@ -35,6 +35,16 @@ export type LlmPayload =
   ImagePromptPayload | StringPromptPayload | MultiPartPromptPayload;
 
 /**
+ * Coerces a numeric configuration value to a number, preserving support for
+ * string-valued test doubles.
+ * @param value - The numeric setting as a number or string.
+ * @returns The setting as a number.
+ */
+function coerceNumericSetting(value: number | string): number {
+  return typeof value === 'string' ? Number(value) : value;
+}
+
+/**
  * Classifies a payload using the shared image, text, conversation precedence.
  * @param payload - The payload to classify.
  * @returns The payload classification, or `unknown` for an unsupported shape.
@@ -201,8 +211,12 @@ export abstract class LLMService implements ILlmService {
    * @throws {ZodError} If the provider response fails schema validation.
    */
   async send(payload: LlmPayload): Promise<LlmResponse> {
-    const maxRetries = Number(this.configService.get('LLM_MAX_RETRIES'));
-    const baseBackoffMs = Number(this.configService.get('LLM_BACKOFF_BASE_MS'));
+    const maxRetries = coerceNumericSetting(
+      this.configService.get('LLM_MAX_RETRIES'),
+    );
+    const baseBackoffMs = coerceNumericSetting(
+      this.configService.get('LLM_BACKOFF_BASE_MS'),
+    );
     const payloadSummary = this.describePayload(payload);
 
     let classifiedError: LlmError | undefined;

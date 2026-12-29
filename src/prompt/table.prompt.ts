@@ -26,16 +26,10 @@ export class TablePrompt extends Prompt {
   constructor(
     inputs: unknown,
     logger: Logger,
-    userTemplateName?: string,
+    userTemplateName = 'table.user.prompt.md',
     systemPrompt?: string,
     configService?: ConfigService,
   ) {
-    super(
-      inputs,
-      logger,
-      userTemplateName ?? 'table.user.prompt.md',
-      systemPrompt,
-      configService,
-    );
+    super(inputs, logger, userTemplateName, systemPrompt, configService);
   }
 }

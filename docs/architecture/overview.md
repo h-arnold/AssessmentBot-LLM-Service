@@ -91,7 +91,7 @@ graph TB
 
 ## External Dependencies
 
-- **Mistral API**: Default provider for content assessment using `mistral-small-latest`.
+- **Mistral API**: Default provider for content assessment using `mistral-5-nano` for text/tables and `mistral-5-flash` for images.
 - **Google Gemini API**: Supported when a Gemini model is selected in configuration.
 
 ## Module Architecture

@@ -1,6 +1,6 @@
 # LLM Module
 
-The LLM Module (`src/llm/`) provides Large Language Model integration services, implementing an abstract service layer that dispatches to one of two concrete provider implementations — Google Gemini (`GeminiService`) or Mistral AI (`MistralService`) — through a routing service (`RoutingLLMService`) bound to the `LLM_SERVICE_TOKEN`. Both task-specific model settings default to Mistral Small (`mistral-small-latest`).
+The LLM Module (`src/llm/`) provides Large Language Model integration services, implementing an abstract service layer that dispatches to one of two concrete provider implementations — Google Gemini (`GeminiService`) or Mistral AI (`MistralService`) — through a routing service (`RoutingLLMService`) bound to the `LLM_SERVICE_TOKEN`. The task-specific model settings default to Mistral 5 (`mistral-5-nano` for text/tables and `mistral-5-flash` for images).
 
 ## Module Structure
 
@@ -47,8 +47,8 @@ Resolves the provider for each configured model (`DEFAULT_TEXT_TABLE_MODEL` / `D
 
 `RoutingLLMService` selects the configured model and provider based on payload type:
 
-- Text/table payloads use `DEFAULT_TEXT_TABLE_MODEL`, defaulting to `mistral-small-latest`.
-- Image payloads use `DEFAULT_IMAGE_MODEL`, also defaulting to `mistral-small-latest`.
+- Text/table payloads use `DEFAULT_TEXT_TABLE_MODEL`, defaulting to `mistral-5-nano`.
+- Image payloads use `DEFAULT_IMAGE_MODEL`, defaulting to `mistral-5-flash`.
 - Multi-part conversation payloads use the image or text setting depending on whether any message contains an image part (see [Multi-Part Conversation Payloads](#multi-part-conversation-payloads)).
 - The model prefix determines the provider: Mistral prefixes route to `MistralService`, while Gemini prefixes route to `GeminiService`.
 
@@ -141,7 +141,7 @@ The router builds a new payload via spread and authoritatively overwrites caller
 
 Both mappers are local private helpers (`GeminiService.mapConversation` and `MistralService.mapConversation`, the latter invoked from `buildMessages`). There is no cross-provider mapping utility: the providers' native shapes differ enough that a shared mapper would add indirection without reuse. Gemini's helper returns `{ contents, systemInstruction }`, so the leading-system join is computed exactly once.
 
-A multi-part payload sent directly to `GeminiService` (bypassing `RoutingLLMService`) without an explicit `model` falls back to the existing text default `gemini-2.5-flash-lite`. Mistral falls back to `mistral-small-latest`. Both fallbacks are intentional: routing is the authoritative model supplier on the main path.
+A multi-part payload sent directly to `GeminiService` (bypassing `RoutingLLMService`) without an explicit `model` falls back to the existing text default `gemini-2.5-flash-lite`. Mistral falls back to `mistral-5-nano` for text and conversation payloads and `mistral-5-flash` for legacy image payloads. Both fallbacks are intentional: routing is the authoritative model supplier on the main path.
 
 ### Testing notes
 

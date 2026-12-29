@@ -27,16 +27,10 @@ export class TextPrompt extends Prompt {
   constructor(
     inputs: unknown,
     logger: Logger,
-    userTemplateName?: string,
+    userTemplateName = 'text.user.prompt.md',
     systemPrompt?: string,
     configService?: ConfigService,
   ) {
-    super(
-      inputs,
-      logger,
-      userTemplateName ?? 'text.user.prompt.md',
-      systemPrompt,
-      configService,
-    );
+    super(inputs, logger, userTemplateName, systemPrompt, configService);
   }
 }

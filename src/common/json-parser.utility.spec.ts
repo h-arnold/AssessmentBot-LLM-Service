@@ -181,7 +181,8 @@ describe('JsonParserUtil', () => {
   });
 
   it('preserves the original parser or repair exception as the cause of the thrown BadRequestException', () => {
-    const malformedJson = '{"value":"\u{0}"}';
+    const nullCharacter = '\u{0}';
+    const malformedJson = `{"value":"${nullCharacter}"}`;
 
     let thrown: unknown;
     try {

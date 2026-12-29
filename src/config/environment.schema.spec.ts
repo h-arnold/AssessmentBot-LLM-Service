@@ -171,8 +171,8 @@ describe('Environment schema', () => {
 
     it('should apply defaults for omitted model and effort variables', () => {
       const result = configSchema.parse(validEnvironment);
-      expect(result.DEFAULT_TEXT_TABLE_MODEL).toBe('mistral-small-latest');
-      expect(result.DEFAULT_IMAGE_MODEL).toBe('mistral-small-latest');
+      expect(result.DEFAULT_TEXT_TABLE_MODEL).toBe('mistral-5-nano');
+      expect(result.DEFAULT_IMAGE_MODEL).toBe('mistral-5-flash');
       expect(result.TEXT_REASONING_EFFORT).toBe('low');
       expect(result.IMAGE_REASONING_EFFORT).toBe('high');
     });
@@ -203,8 +203,8 @@ describe('Environment schema', () => {
           return configSchema.parse({
             ...validEnvironment,
             MISTRAL_API_KEY: '',
-            DEFAULT_TEXT_TABLE_MODEL: 'mistral-small-latest',
-            DEFAULT_IMAGE_MODEL: 'mistral-small-latest',
+            DEFAULT_TEXT_TABLE_MODEL: 'mistral-5-nano',
+            DEFAULT_IMAGE_MODEL: 'mistral-5-flash',
           });
         }).toThrow(z.ZodError);
       });
@@ -233,8 +233,8 @@ describe('Environment schema', () => {
         const result = configSchema.parse({
           ...validEnvironment,
           GEMINI_API_KEY: undefined,
-          DEFAULT_TEXT_TABLE_MODEL: 'mistral-small-latest',
-          DEFAULT_IMAGE_MODEL: 'mistral-small-latest',
+          DEFAULT_TEXT_TABLE_MODEL: 'mistral-5-nano',
+          DEFAULT_IMAGE_MODEL: 'mistral-5-flash',
         });
         expect(result.GEMINI_API_KEY).toBeUndefined();
       });
@@ -243,8 +243,8 @@ describe('Environment schema', () => {
         const result = configSchema.parse({
           ...validEnvironment,
           GEMINI_API_KEY: '',
-          DEFAULT_TEXT_TABLE_MODEL: 'mistral-small-latest',
-          DEFAULT_IMAGE_MODEL: 'mistral-small-latest',
+          DEFAULT_TEXT_TABLE_MODEL: 'mistral-5-nano',
+          DEFAULT_IMAGE_MODEL: 'mistral-5-flash',
         });
         expect(result.GEMINI_API_KEY).toBe('');
       });

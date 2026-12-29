@@ -108,10 +108,9 @@ describe('ConfigService', () => {
         normalisePath(filePath).includes('.env'),
       );
       mockReadFileSync.mockImplementation((filePath: PathOrFileDescriptor) => {
-        if (normalisePath(filePath).includes('.env')) {
-          return 'APP_NAME=TestAppNameFromDotEnv';
-        }
-        return ''; // Default for other files
+        return normalisePath(filePath).includes('.env')
+          ? 'APP_NAME=TestAppNameFromDotEnv'
+          : '';
       });
 
       // Ensure process.env does not have APP_NAME to verify .env loading
@@ -130,10 +129,9 @@ describe('ConfigService', () => {
         normalisePath(filePath).includes('.env'),
       );
       mockReadFileSync.mockImplementation((filePath: PathOrFileDescriptor) => {
-        if (normalisePath(filePath).includes('.env')) {
-          return 'APP_VERSION=dotenv_version';
-        }
-        return ''; // Default for other files
+        return normalisePath(filePath).includes('.env')
+          ? 'APP_VERSION=dotenv_version'
+          : '';
       });
       process.env.APP_VERSION = 'process_env_version';
       const module: TestingModule = await Test.createTestingModule({

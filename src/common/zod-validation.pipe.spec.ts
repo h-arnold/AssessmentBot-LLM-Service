@@ -17,6 +17,11 @@ function createMockConfigService(nodeEnvironment: string): {
 }
 
 describe('ZodValidationPipe', () => {
+  type ZodErrorResponse = {
+    message: string;
+    errors: Array<{ path?: unknown[]; message?: string }>;
+  };
+
   const schema = z.object({
     name: z.string(),
   });
@@ -239,8 +244,3 @@ describe('ZodValidationPipe', () => {
     expect(response.errors[0].message).toEqual('Invalid input'); // Zod's default for refined errors
   });
 });
-
-type ZodErrorResponse = {
-  message: string;
-  errors: Array<{ path?: unknown[]; message?: string }>;
-};

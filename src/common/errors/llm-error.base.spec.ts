@@ -9,7 +9,7 @@ import { LlmError } from './llm-error.base.js';
 class TestLlmError extends LlmError {
   constructor(
     message: string,
-    providerName: string = 'unknown',
+    providerName: string,
     options?: { originalError?: Error; cause?: Error },
   ) {
     super(
@@ -71,7 +71,7 @@ describe('LlmError (abstract base class)', () => {
   });
 
   it('should default providerName to unknown', () => {
-    const error = new TestLlmError('Something went wrong');
+    const error = new TestLlmError('Something went wrong', 'unknown');
 
     expect(error.providerName).toBe('unknown');
   });

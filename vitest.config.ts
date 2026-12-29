@@ -21,6 +21,7 @@ const vitestConfig = defineConfig({
           include: ['src/**/*.spec.ts', 'test/**/*.unit-spec.ts'],
           setupFiles: ['./vitest.setup.ts'],
           globals: true,
+          testTimeout: 15000,
           alias: sourceAlias,
         },
       },

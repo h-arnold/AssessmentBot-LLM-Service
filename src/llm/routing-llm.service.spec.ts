@@ -61,19 +61,26 @@ const createMockGemini = (): MockProvider => ({ send: vi.fn() });
 
 const createMockMistral = (): MockProvider => ({ send: vi.fn() });
 
+type CreateRoutingServiceOptions = {
+  config?: MockConfigService;
+  gemini?: MockProvider;
+  mistral?: MockProvider;
+};
+
 /**
  * Factory that creates a RoutingLLMService with typed mocks, centralising
  * the triple `as unknown as XYZService` casts in one place.
- * @param config  - Mock config (defaults to a config with valid models).
- * @param gemini  - Mock Gemini provider (defaults to a fresh mock).
- * @param mistral - Mock Mistral provider (defaults to a fresh mock).
+ * @param options - Optional mock config and provider overrides.
+ * @param options.config - Mock config (defaults to a config with valid models).
+ * @param options.gemini - Mock Gemini provider (defaults to a fresh mock).
+ * @param options.mistral - Mock Mistral provider (defaults to a fresh mock).
  * @returns A RoutingLLMService backed by the supplied mocks.
  */
-const createRoutingService = (
-  config: MockConfigService = createMockConfig(),
-  gemini: MockProvider = createMockGemini(),
-  mistral: MockProvider = createMockMistral(),
-): RoutingLLMService => {
+const createRoutingService = ({
+  config = createMockConfig(),
+  gemini = createMockGemini(),
+  mistral = createMockMistral(),
+}: CreateRoutingServiceOptions = {}): RoutingLLMService => {
   return new RoutingLLMService(
     config as unknown as ConfigService,
     gemini as unknown as GeminiService,
@@ -99,11 +106,11 @@ describe('RoutingLLMService', () => {
       response = createMockLlmResponse();
       mockGemini.send.mockResolvedValue(response);
       mockMistral.send.mockResolvedValue(response);
-      service = createRoutingService(
-        createMockConfig({ DEFAULT_IMAGE_MODEL: imageModel }),
-        mockGemini,
-        mockMistral,
-      );
+      service = createRoutingService({
+        config: createMockConfig({ DEFAULT_IMAGE_MODEL: imageModel }),
+        gemini: mockGemini,
+        mistral: mockMistral,
+      });
     });
 
     it('routes text-only conversations with all roles using authoritative text settings without mutation', async () => {
@@ -274,9 +281,11 @@ describe('RoutingLLMService', () => {
         DEFAULT_TEXT_TABLE_MODEL: 'gpt-4o',
       });
 
-      expect(() => createRoutingService(mockConfig)).toThrow(/gpt-4o/);
+      expect(() => createRoutingService({ config: mockConfig })).toThrow(
+        /gpt-4o/,
+      );
 
-      expect(() => createRoutingService(mockConfig)).toThrow(
+      expect(() => createRoutingService({ config: mockConfig })).toThrow(
         SUPPORTED_MODELS[0].prefix,
       );
     });
@@ -284,7 +293,9 @@ describe('RoutingLLMService', () => {
     it('throws when DEFAULT_IMAGE_MODEL is unrecognised', () => {
       const mockConfig = createMockConfig({ DEFAULT_IMAGE_MODEL: 'claude-3' });
 
-      expect(() => createRoutingService(mockConfig)).toThrow(/claude-3/);
+      expect(() => createRoutingService({ config: mockConfig })).toThrow(
+        /claude-3/,
+      );
     });
 
     it('throws a single aggregated error mentioning both names when both models are unrecognised', () => {
@@ -295,7 +306,7 @@ describe('RoutingLLMService', () => {
 
       let error: Error | undefined;
       try {
-        createRoutingService(mockConfig);
+        createRoutingService({ config: mockConfig });
       } catch (error_) {
         error = error_ as Error;
       }
@@ -308,32 +319,32 @@ describe('RoutingLLMService', () => {
     it('does not throw when both models are valid, regardless of provider combination', () => {
       // Gemini for text, Gemini for image
       expect(() => {
-        return createRoutingService(
-          createMockConfig({
+        return createRoutingService({
+          config: createMockConfig({
             DEFAULT_TEXT_TABLE_MODEL: 'gemini-2.5-flash-lite',
             DEFAULT_IMAGE_MODEL: 'gemini-2.5-flash',
           }),
-        );
+        });
       }).not.toThrow();
 
       // Mistral for text, Mistral for image
       expect(() => {
-        return createRoutingService(
-          createMockConfig({
-            DEFAULT_TEXT_TABLE_MODEL: 'mistral-small-latest',
+        return createRoutingService({
+          config: createMockConfig({
+            DEFAULT_TEXT_TABLE_MODEL: 'mistral-5-nano',
             DEFAULT_IMAGE_MODEL: 'pixtral-12b',
           }),
-        );
+        });
       }).not.toThrow();
 
       // Gemini for text, Mistral for image (mixed)
       expect(() => {
-        return createRoutingService(
-          createMockConfig({
+        return createRoutingService({
+          config: createMockConfig({
             DEFAULT_TEXT_TABLE_MODEL: 'gemini-2.5-flash-lite',
-            DEFAULT_IMAGE_MODEL: 'mistral-small-latest',
+            DEFAULT_IMAGE_MODEL: 'mistral-5-flash',
           }),
-        );
+        });
       }).not.toThrow();
     });
   });
@@ -353,7 +364,11 @@ describe('RoutingLLMService', () => {
       });
       mockGemini.send.mockResolvedValue(createMockLlmResponse());
 
-      const service = createRoutingService(mockConfig, mockGemini, mockMistral);
+      const service = createRoutingService({
+        config: mockConfig,
+        gemini: mockGemini,
+        mistral: mockMistral,
+      });
 
       await service.send({ system: 's', user: 'u' });
 
@@ -363,11 +378,15 @@ describe('RoutingLLMService', () => {
 
     it('routes text payload to Mistral when DEFAULT_TEXT_TABLE_MODEL maps to Mistral', async () => {
       const mockConfig = createMockConfig({
-        DEFAULT_TEXT_TABLE_MODEL: 'mistral-small-latest',
+        DEFAULT_TEXT_TABLE_MODEL: 'mistral-5-nano',
       });
       mockMistral.send.mockResolvedValue(createMockLlmResponse());
 
-      const service = createRoutingService(mockConfig, mockGemini, mockMistral);
+      const service = createRoutingService({
+        config: mockConfig,
+        gemini: mockGemini,
+        mistral: mockMistral,
+      });
 
       await service.send({ system: 's', user: 'u' });
 
@@ -381,7 +400,11 @@ describe('RoutingLLMService', () => {
       });
       mockGemini.send.mockResolvedValue(createMockLlmResponse());
 
-      const service = createRoutingService(mockConfig, mockGemini, mockMistral);
+      const service = createRoutingService({
+        config: mockConfig,
+        gemini: mockGemini,
+        mistral: mockMistral,
+      });
 
       await service.send({
         system: 's',
@@ -394,11 +417,15 @@ describe('RoutingLLMService', () => {
 
     it('routes image payload to Mistral when DEFAULT_IMAGE_MODEL maps to Mistral', async () => {
       const mockConfig = createMockConfig({
-        DEFAULT_IMAGE_MODEL: 'mistral-small-latest',
+        DEFAULT_IMAGE_MODEL: 'mistral-5-flash',
       });
       mockMistral.send.mockResolvedValue(createMockLlmResponse());
 
-      const service = createRoutingService(mockConfig, mockGemini, mockMistral);
+      const service = createRoutingService({
+        config: mockConfig,
+        gemini: mockGemini,
+        mistral: mockMistral,
+      });
 
       await service.send({
         system: 's',
@@ -412,12 +439,16 @@ describe('RoutingLLMService', () => {
     it('supports mixed config: text → Gemini and image → Mistral in the same test run', async () => {
       const mockConfig = createMockConfig({
         DEFAULT_TEXT_TABLE_MODEL: 'gemini-2.5-flash-lite',
-        DEFAULT_IMAGE_MODEL: 'mistral-small-latest',
+        DEFAULT_IMAGE_MODEL: 'mistral-5-flash',
       });
       mockGemini.send.mockResolvedValue(createMockLlmResponse());
       mockMistral.send.mockResolvedValue(createMockLlmResponse());
 
-      const service = createRoutingService(mockConfig, mockGemini, mockMistral);
+      const service = createRoutingService({
+        config: mockConfig,
+        gemini: mockGemini,
+        mistral: mockMistral,
+      });
 
       await service.send({ system: 's1', user: 'u1' });
       expect(mockGemini.send).toHaveBeenCalledTimes(1);
@@ -436,7 +467,11 @@ describe('RoutingLLMService', () => {
       });
       mockGemini.send.mockResolvedValue(createMockLlmResponse());
 
-      const service = createRoutingService(mockConfig, mockGemini, mockMistral);
+      const service = createRoutingService({
+        config: mockConfig,
+        gemini: mockGemini,
+        mistral: mockMistral,
+      });
 
       await service.send({ system: 's', user: 'u' });
 
@@ -453,11 +488,11 @@ describe('RoutingLLMService', () => {
       mockMistral.send.mockResolvedValue(createMockLlmResponse());
 
       // Text payload should carry TEXT_REASONING_EFFORT
-      const serviceText = createRoutingService(
-        mockConfig,
-        mockGemini,
-        mockMistral,
-      );
+      const serviceText = createRoutingService({
+        config: mockConfig,
+        gemini: mockGemini,
+        mistral: mockMistral,
+      });
       await serviceText.send({ system: 's', user: 'u' });
 
       const textSent = mockGemini.send.mock.calls[0][0] as LlmPayload;
@@ -465,15 +500,15 @@ describe('RoutingLLMService', () => {
 
       // Image payload should carry IMAGE_REASONING_EFFORT
       const configImage = createMockConfig({
-        DEFAULT_IMAGE_MODEL: 'mistral-small-latest',
+        DEFAULT_IMAGE_MODEL: 'mistral-5-flash',
         TEXT_REASONING_EFFORT: 'max',
         IMAGE_REASONING_EFFORT: 'off',
       });
-      const serviceImage = createRoutingService(
-        configImage,
-        mockGemini,
-        mockMistral,
-      );
+      const serviceImage = createRoutingService({
+        config: configImage,
+        gemini: mockGemini,
+        mistral: mockMistral,
+      });
       await serviceImage.send({
         system: 's',
         images: [{ mimeType: 'image/png', data: 'img' }],
@@ -489,7 +524,11 @@ describe('RoutingLLMService', () => {
       });
       mockGemini.send.mockResolvedValue(createMockLlmResponse());
 
-      const service = createRoutingService(mockConfig, mockGemini, mockMistral);
+      const service = createRoutingService({
+        config: mockConfig,
+        gemini: mockGemini,
+        mistral: mockMistral,
+      });
 
       await service.send({
         system: 's',
@@ -506,7 +545,11 @@ describe('RoutingLLMService', () => {
       const mockConfig = createMockConfig({ TEXT_REASONING_EFFORT: 'high' });
       mockGemini.send.mockResolvedValue(createMockLlmResponse());
 
-      const service = createRoutingService(mockConfig, mockGemini, mockMistral);
+      const service = createRoutingService({
+        config: mockConfig,
+        gemini: mockGemini,
+        mistral: mockMistral,
+      });
 
       await service.send({
         system: 's',
@@ -524,7 +567,11 @@ describe('RoutingLLMService', () => {
       const expected = createMockLlmResponse();
       mockGemini.send.mockResolvedValue(expected);
 
-      const service = createRoutingService(mockConfig, mockGemini, mockMistral);
+      const service = createRoutingService({
+        config: mockConfig,
+        gemini: mockGemini,
+        mistral: mockMistral,
+      });
 
       const result = await service.send({ system: 's', user: 'u' });
 
@@ -538,7 +585,11 @@ describe('RoutingLLMService', () => {
       });
       mockGemini.send.mockResolvedValue(createMockLlmResponse());
 
-      const service = createRoutingService(mockConfig, mockGemini, mockMistral);
+      const service = createRoutingService({
+        config: mockConfig,
+        gemini: mockGemini,
+        mistral: mockMistral,
+      });
 
       const original: LlmPayload = {
         system: 's',
@@ -565,7 +616,11 @@ describe('RoutingLLMService', () => {
       });
       mockGemini.send.mockResolvedValue(createMockLlmResponse());
 
-      const service = createRoutingService(mockConfig, mockGemini, mockMistral);
+      const service = createRoutingService({
+        config: mockConfig,
+        gemini: mockGemini,
+        mistral: mockMistral,
+      });
 
       await service.send({
         system: 's',

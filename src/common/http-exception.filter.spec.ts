@@ -932,25 +932,27 @@ describe('HttpExceptionFilter', () => {
       .spyOn(Logger.prototype, 'warn')
       .mockImplementation(() => {});
     const mockArgumentsHost: ArgumentsHost = {
-      switchToHttp: () => ({
-        getRequest: function <T = unknown>(): T {
-          // Return a fake request object with required properties
-          return {
-            url: '/not-found',
-            method: 'GET',
-            ip: '127.0.0.1',
-            headers: { 'user-agent': 'jest' },
-          } as T;
-        },
-        getResponse: function <T = unknown>(): T {
-          // Return a fake response object with a status method
-          return { status: createStatusOnlyResponse } as T;
-        },
-        getNext: function <T = unknown>(): T {
-          // Return undefined as required by the interface
-          return undefined as T;
-        },
-      }),
+      switchToHttp: () => {
+        return {
+          getRequest: function <T = unknown>(): T {
+            // Return a fake request object with required properties
+            return {
+              url: '/not-found',
+              method: 'GET',
+              ip: '127.0.0.1',
+              headers: { 'user-agent': 'jest' },
+            } as T;
+          },
+          getResponse: function <T = unknown>(): T {
+            // Return a fake response object with a status method
+            return { status: createStatusOnlyResponse } as T;
+          },
+          getNext: function <T = unknown>(): T {
+            // Return undefined as required by the interface
+            return undefined as T;
+          },
+        };
+      },
       getArgByIndex: vi.fn(),
       getArgs: vi.fn(),
       getType: vi.fn(),
@@ -981,25 +983,27 @@ describe('HttpExceptionFilter', () => {
       .spyOn(Logger.prototype, 'error')
       .mockImplementation(() => {});
     const mockArgumentsHost: ArgumentsHost = {
-      switchToHttp: () => ({
-        getRequest: function <T = unknown>(): T {
-          // Return a fake request object with required properties
-          return {
-            url: '/error',
-            method: 'GET',
-            ip: '127.0.0.1',
-            headers: { 'user-agent': 'jest' },
-          } as T;
-        },
-        getResponse: function <T = unknown>(): T {
-          // Return a fake response object with a status method
-          return { status: createStatusOnlyResponse } as T;
-        },
-        getNext: function <T = unknown>(): T {
-          // Return undefined as required by the interface
-          return undefined as T;
-        },
-      }),
+      switchToHttp: () => {
+        return {
+          getRequest: function <T = unknown>(): T {
+            // Return a fake request object with required properties
+            return {
+              url: '/error',
+              method: 'GET',
+              ip: '127.0.0.1',
+              headers: { 'user-agent': 'jest' },
+            } as T;
+          },
+          getResponse: function <T = unknown>(): T {
+            // Return a fake response object with a status method
+            return { status: createStatusOnlyResponse } as T;
+          },
+          getNext: function <T = unknown>(): T {
+            // Return undefined as required by the interface
+            return undefined as T;
+          },
+        };
+      },
       getArgByIndex: vi.fn(),
       getArgs: vi.fn(),
       getType: vi.fn(),

@@ -10,14 +10,13 @@ export interface BootstrapOptions {
   host?: string;
 }
 
-type ExpressAppWithSet = Pick<Express, 'set'>;
-
 /**
  * Bootstrap the NestJS application with the provided options.
  * @param {BootstrapOptions} options - Configuration options for bootstrapping
  *   the application.
  */
 export async function bootstrap(options: BootstrapOptions = {}): Promise<void> {
+  type ExpressAppWithSet = Pick<Express, 'set'>;
   const { bufferLogs = true, host = '0.0.0.0' } = options;
   const app = await NestFactory.create(AppModule, {
     bufferLogs,

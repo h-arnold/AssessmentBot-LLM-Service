@@ -5,9 +5,6 @@
   // Keep the Ubuntu variant behavior from the original image where applicable.
   "image": "mcr.microsoft.com/devcontainers/typescript-node:latest",
   "features": {
-    "ghcr.io/devcontainers/features/node:1": {
-      "version": "24.22.1"
-    },
     // "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/git:1": {},
     "ghcr.io/devcontainers/features/github-cli:1": {},
@@ -33,7 +30,7 @@
           "source.fixAll.eslint": "always"
         },
         "eslint.enable": true,
-        "typescript.tsdk": "node_modules/typescript/lib"
+        "js/ts.tsdk.path": "node_modules/typescript/lib"
       },
       "extensions": [
         "dbaeumer.vscode-eslint",
@@ -44,9 +41,10 @@
         "Orta.vscode-jest",
         "streetsidesoftware.code-spell-checker",
         "mermaidchart.vscode-mermaid-chart",
-        "GitHub.vscode-pull-request-github",
-        "GitHub.copilot-chat"
+        "GitHub.vscode-pull-request-github"
       ]
     }
-  }
+  },
+  "remoteUser": "root",
+  "containerUser": "root"
 }

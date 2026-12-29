@@ -98,7 +98,7 @@ const MISTRAL_PROBES: LlmErrorMapperProbes = {
  * validating responses from the Mistral API.
  *
  * ### Reasoning-effort mapping (abstract level → Mistral native):
- * `mistral-small-latest` only accepts the `none` and `high` reasoning-effort
+ * Supported Mistral models only accept the `none` and `high` reasoning-effort
  * values, so the abstract levels are collapsed accordingly; see
  * {@link mapReasoningEffort} for the per-level mapping. The `'off'` level is
  * omitted from the request entirely, which the provider treats as reasoning
@@ -162,7 +162,11 @@ export class MistralService extends LLMService {
    * @returns A validated {@link LlmResponse}.
    */
   protected async _sendInternal(payload: LlmPayload): Promise<LlmResponse> {
-    const model = payload.model ?? 'mistral-small-latest';
+    const model =
+      payload.model ??
+      (this.isImagePromptPayload(payload)
+        ? 'mistral-5-flash'
+        : 'mistral-5-nano');
     const messages = this.buildMessages(payload);
     const request = this.buildRequest(model, messages, payload);
 
@@ -266,34 +270,36 @@ export class MistralService extends LLMService {
     payload: LlmPayload,
   ): MistralCompleteRequest['messages'] {
     return this.mapPayload<MistralCompleteRequest['messages']>(payload, {
-      image: (p) => [
-        { role: 'system', content: p.system },
-        {
-          role: 'user',
-          content: [
-            {
-              type: 'text' as const,
-              text: 'Assess these images per your system instructions. If you do not have system instructions, report this',
-            },
-            ...p.images
-              .filter((img) => {
-                return (
-                  typeof img.data === 'string' &&
-                  typeof img.mimeType === 'string'
-                );
-              })
-              .map((img) => {
-                // Mirror GeminiService.mapImageParts: only include entries where
-                // both `data` and `mimeType` are strings, so a missing `data`
-                // never produces a `base64,undefined` URI.
-                return {
-                  type: 'image_url' as const,
-                  imageUrl: `data:${img.mimeType};base64,${img.data}`,
-                };
-              }),
-          ],
-        },
-      ],
+      image: (p) => {
+        return [
+          { role: 'system', content: p.system },
+          {
+            role: 'user',
+            content: [
+              {
+                type: 'text' as const,
+                text: 'Assess these images per your system instructions. If you do not have system instructions, report this',
+              },
+              ...p.images
+                .filter((img) => {
+                  return (
+                    typeof img.data === 'string' &&
+                    typeof img.mimeType === 'string'
+                  );
+                })
+                .map((img) => {
+                  // Mirror GeminiService.mapImageParts: only include entries where
+                  // both `data` and `mimeType` are strings, so a missing `data`
+                  // never produces a `base64,undefined` URI.
+                  return {
+                    type: 'image_url' as const,
+                    imageUrl: `data:${img.mimeType};base64,${img.data}`,
+                  };
+                }),
+            ],
+          },
+        ];
+      },
       text: (p) => {
         return [
           { role: 'system', content: p.system },
@@ -422,7 +428,7 @@ export class MistralService extends LLMService {
    * Maps an abstract {@link ReasoningEffort} level to the Mistral SDK's
    * native reasoning-effort string value.
    * @param effort - The abstract reasoning-effort level.
-   * @returns The Mistral-native value. `mistral-small-latest` only accepts
+   * @returns The Mistral-native value. Supported Mistral models only accept
    *   `none` and `high`, so both `'off'` and `'low'` map to `'none'`, and
    *   `'high'` and `'max'` map to `'high'`.
    */
@@ -430,7 +436,7 @@ export class MistralService extends LLMService {
     switch (effort) {
       case 'off':
       case 'low':
-        // `mistral-small-latest` only accepts the `none` and `high` reasoning
+        // Supported Mistral models only accept the `none` and `high` reasoning
         // effort values. `low` (the text/table default) is collapsed to `none`,
         // which the provider treats as reasoning disabled.
         return 'none';

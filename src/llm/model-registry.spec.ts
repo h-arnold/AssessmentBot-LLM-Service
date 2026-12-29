@@ -24,6 +24,8 @@ describe('Model registry', () => {
       const mistralPrefixes = SUPPORTED_MODELS.filter(
         (entry) => entry.provider === 'mistral',
       ).map((entry) => entry.prefix);
+      expect(mistralPrefixes).toContain('mistral-5-flash');
+      expect(mistralPrefixes).toContain('mistral-5-nano');
       expect(mistralPrefixes).toContain('mistral-small-latest');
       expect(mistralPrefixes).toContain('pixtral-');
       expect(mistralPrefixes).toContain('open-mistral-');
@@ -48,6 +50,14 @@ describe('Model registry', () => {
 
     it('resolves gemini-flash-latest to gemini', () => {
       expect(resolveProvider('gemini-flash-latest')).toBe('gemini');
+    });
+
+    it('resolves mistral-5-flash to mistral', () => {
+      expect(resolveProvider('mistral-5-flash')).toBe('mistral');
+    });
+
+    it('resolves mistral-5-nano to mistral', () => {
+      expect(resolveProvider('mistral-5-nano')).toBe('mistral');
     });
 
     it('resolves mistral-small-latest to mistral', () => {

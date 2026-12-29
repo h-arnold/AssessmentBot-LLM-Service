@@ -51,31 +51,31 @@ Images must be base64 data URI strings and are limited to **1 MiB decoded per im
 
 ### LLM models and reasoning
 
-| Variable                   | What it does                                                                                   | Allowed values / default                                                                                      |
-| -------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `DEFAULT_TEXT_TABLE_MODEL` | Model used for text and table assessments. The prefix selects the provider (see below)         | Any string; unrecognised prefixes fail fast at startup in `RoutingLLMService`. Default `mistral-small-latest` |
-| `DEFAULT_IMAGE_MODEL`      | Model used for image assessments. Same routing as above                                        | Any string. Default `mistral-small-latest`                                                                    |
-| `TEXT_REASONING_EFFORT`    | Abstract reasoning effort for text/table tasks, mapped to a provider-native value at send time | `off` \| `low` \| `high` \| `max`. Default `low`                                                              |
-| `IMAGE_REASONING_EFFORT`   | Abstract reasoning effort for image tasks                                                      | `off` \| `low` \| `high` \| `max`. Default `high`                                                             |
-| `LLM_BACKOFF_BASE_MS`      | Base delay for retries after LLM rate-limit errors                                             | Integer ≥ 100 (milliseconds). Default `1000`                                                                  |
-| `LLM_MAX_RETRIES`          | Max retry attempts after LLM rate-limit errors                                                 | Integer ≥ 0. Default `3`                                                                                      |
+| Variable                   | What it does                                                                                   | Allowed values / default                                                                                |
+| -------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `DEFAULT_TEXT_TABLE_MODEL` | Model used for text and table assessments. The prefix selects the provider (see below)         | Any string; unrecognised prefixes fail fast at startup in `RoutingLLMService`. Default `mistral-5-nano` |
+| `DEFAULT_IMAGE_MODEL`      | Model used for image assessments. Same routing as above                                        | Any string. Default `mistral-5-flash`                                                                   |
+| `TEXT_REASONING_EFFORT`    | Abstract reasoning effort for text/table tasks, mapped to a provider-native value at send time | `off` \| `low` \| `high` \| `max`. Default `low`                                                        |
+| `IMAGE_REASONING_EFFORT`   | Abstract reasoning effort for image tasks                                                      | `off` \| `low` \| `high` \| `max`. Default `high`                                                       |
+| `LLM_BACKOFF_BASE_MS`      | Base delay for retries after LLM rate-limit errors                                             | Integer ≥ 100 (milliseconds). Default `1000`                                                            |
+| `LLM_MAX_RETRIES`          | Max retry attempts after LLM rate-limit errors                                                 | Integer ≥ 0. Default `3`                                                                                |
 
 #### Model → provider routing
 
 The prefix of the model name decides the provider (`src/llm/model-registry.ts`, case-sensitive, first match wins):
 
-| Provider | Recognised prefixes                                           |
-| -------- | ------------------------------------------------------------- |
-| Gemini   | `gemini-flash-latest`, `gemini-2.5-flash`, `gemini-2.0-flash` |
-| Mistral  | `mistral-small-latest`, `pixtral-`, `open-mistral-`           |
+| Provider | Recognised prefixes                                                                      |
+| -------- | ---------------------------------------------------------------------------------------- |
+| Gemini   | `gemini-flash-latest`, `gemini-2.5-flash`, `gemini-2.0-flash`                            |
+| Mistral  | `mistral-5-flash`, `mistral-5-nano`, `mistral-small-latest`, `pixtral-`, `open-mistral-` |
 
-So `mistral-small-latest` requires `MISTRAL_API_KEY`, while `gemini-2.5-flash-*` requires `GEMINI_API_KEY`. A mixed deployment (e.g. Mistral text model + Gemini image model) requires both keys.
+So `mistral-5-nano` requires `MISTRAL_API_KEY`, while `gemini-2.5-flash-*` requires `GEMINI_API_KEY`. A mixed deployment (e.g. Mistral text model + Gemini image model) requires both keys.
 
 #### Reasoning-effort mapping
 
 `off` / `low` / `high` / `max` is mapped per provider at send time:
 
-| Abstract level | Mistral (`mistral-small-latest`)          | Gemini 2.5 series              | Gemini 3 series (incl. `gemini-flash-latest`)   | Gemini 2.0 series                    |
+| Abstract level | Mistral (`mistral-5-*`)                   | Gemini 2.5 series              | Gemini 3 series (incl. `gemini-flash-latest`)   | Gemini 2.0 series                    |
 | -------------- | ----------------------------------------- | ------------------------------ | ----------------------------------------------- | ------------------------------------ |
 | `off`          | Omitted from request (reasoning disabled) | Thinking budget `0` (disabled) | Thinking level `minimal` (cannot fully disable) | No thinking supported — nothing sent |
 | `low`          | `none`                                    | Thinking budget `0`            | Thinking level `low`                            | Nothing sent                         |
@@ -113,8 +113,8 @@ API_KEYS=abt_<32-char-base64url-body>
 NODE_ENV=development
 PORT=3000
 LOG_LEVEL=info
-DEFAULT_TEXT_TABLE_MODEL=mistral-small-latest
-DEFAULT_IMAGE_MODEL=mistral-small-latest
+DEFAULT_TEXT_TABLE_MODEL=mistral-5-nano
+DEFAULT_IMAGE_MODEL=mistral-5-flash
 TEXT_REASONING_EFFORT=low
 IMAGE_REASONING_EFFORT=high
 ```

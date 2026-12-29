@@ -25,8 +25,8 @@ describe('MistralAssessor (e2e)', () => {
 
   beforeAll(async () => {
     app = await startApp(logFilePath, {
-      DEFAULT_TEXT_TABLE_MODEL: 'mistral-small-latest',
-      DEFAULT_IMAGE_MODEL: 'mistral-small-latest',
+      DEFAULT_TEXT_TABLE_MODEL: 'mistral-5-nano',
+      DEFAULT_IMAGE_MODEL: 'mistral-5-flash',
     });
 
     const imageDirectory = path.join(getCurrentDirname(), 'test', 'ImageTasks');

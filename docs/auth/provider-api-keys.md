@@ -51,7 +51,7 @@ Put the key in the deployment’s secret store or local `.env` file:
 MISTRAL_API_KEY=your_mistral_api_key_here
 ```
 
-Both default models are `mistral-small-latest`, so `MISTRAL_API_KEY` is required by default. See the [environment configuration guide](../configuration/environment.md) for routing and secret-handling rules. Never commit the real key or place it in `API_KEYS`.
+The default models are `mistral-5-nano` for text and tables and `mistral-5-flash` for images, so `MISTRAL_API_KEY` is required by default. See the [environment configuration guide](../configuration/environment.md) for routing and secret-handling rules. Never commit the real key or place it in `API_KEYS`.
 
 ## Gemini API key — optional provider
 
@@ -83,7 +83,7 @@ The current terms also say that only Paid Services may be used when API clients 
 
 ## Final checklist
 
-- Prefer Mistral and use the default `mistral-small-latest` model unless there is a documented reason to use Gemini.
+- Prefer Mistral and use the default `mistral-5-nano` and `mistral-5-flash` models unless there is a documented reason to use Gemini.
 - For Mistral, use pay-as-you-go, request ZDR at the first opportunity, disable API training, and verify that ZDR is active in the Admin panel before the first real submission.
 - Only describe student data as being retained solely in the institution’s Google Workspace after verifying the frontend storage, backend logging, backups, and active ZDR controls end to end.
 - Never send student-derived data through free or unpaid Gemini services.

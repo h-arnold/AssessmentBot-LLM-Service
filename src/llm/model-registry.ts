@@ -47,6 +47,8 @@ export const SUPPORTED_MODELS: readonly ModelEntry[] = [
   { provider: 'gemini', prefix: 'gemini-2.5-flash' },
   { provider: 'gemini', prefix: 'gemini-2.0-flash' },
   // Mistral models
+  { provider: 'mistral', prefix: 'mistral-5-flash' },
+  { provider: 'mistral', prefix: 'mistral-5-nano' },
   { provider: 'mistral', prefix: 'mistral-small-latest' },
   { provider: 'mistral', prefix: 'pixtral-' },
   { provider: 'mistral', prefix: 'open-mistral-' },

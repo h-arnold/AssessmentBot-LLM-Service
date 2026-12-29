@@ -287,7 +287,7 @@ describe('MistralService', () => {
       const result = await service.send(payload);
 
       expect(mockComplete).toHaveBeenCalledWith({
-        model: 'mistral-small-latest',
+        model: 'mistral-5-nano',
         messages: [
           { role: 'system', content: 'system prompt' },
           { role: 'user', content: 'test prompt' },
@@ -299,14 +299,14 @@ describe('MistralService', () => {
       expectValidResponse(result, 1);
     });
 
-    it('should fall back to mistral-small-latest when payload.model is absent', async () => {
+    it('should fall back to mistral-5-nano when payload.model is absent', async () => {
       mockComplete.mockResolvedValue(createValidResponse(1));
 
       const payload = createStringPayload();
       await service.send(payload);
 
       expect(mockComplete).toHaveBeenCalledWith(
-        expect.objectContaining({ model: 'mistral-small-latest' }),
+        expect.objectContaining({ model: 'mistral-5-nano' }),
       );
     });
 
@@ -445,7 +445,7 @@ describe('MistralService', () => {
       await service.send(payload);
 
       expect(mockComplete).toHaveBeenCalledWith(
-        expect.objectContaining({ model: 'mistral-small-latest' }),
+        expect.objectContaining({ model: 'mistral-5-flash' }),
       );
     });
 
@@ -593,7 +593,7 @@ describe('MistralService', () => {
       const result = await service.send(conversationPayload);
 
       const expected: MistralCompleteRequest = {
-        model: 'mistral-small-latest',
+        model: 'mistral-5-nano',
         messages: [
           { role: 'user', content: [{ type: 'text', text: 'Question' }] },
         ],
@@ -888,7 +888,7 @@ describe('MistralService', () => {
         expect(errorSpy).toHaveBeenCalledTimes(attempts);
         expect(errorSpy).toHaveBeenCalledWith(
           {
-            model: 'mistral-small-latest',
+            model: 'mistral-5-nano',
             payloadType: 'conversation',
             statusCode: status,
             errorMessage: message,
@@ -924,7 +924,7 @@ describe('MistralService', () => {
 
       expectConversationRequest();
       expect(debugSpy.mock.calls).toStrictEqual([
-        ['Sending to Mistral with model: mistral-small-latest, temperature: 0'],
+        ['Sending to Mistral with model: mistral-5-nano, temperature: 0'],
         [{ responseText }, 'Raw response from Mistral'],
         [{ parsedJson: result }, 'Parsed JSON response'],
       ]);
@@ -1020,7 +1020,7 @@ describe('MistralService', () => {
         images: [{ mimeType: 'image/png' }, { mimeType: 'image/jpeg' }],
       });
       expect(mockComplete).toHaveBeenCalledExactlyOnceWith({
-        model: 'mistral-small-latest',
+        model: 'mistral-5-flash',
         messages: [
           { role: 'system', content: 'system prompt' },
           {
@@ -1457,7 +1457,7 @@ describe('MistralService', () => {
 
       expect(loggerSpy).toHaveBeenCalledWith(
         expect.objectContaining({
-          model: 'mistral-small-latest',
+          model: 'mistral-5-nano',
           payloadType: 'text',
           statusCode: 500,
           errorMessage: 'Server error',
@@ -1559,7 +1559,7 @@ describe('MistralService', () => {
 
         expect(errorSpy).toHaveBeenCalledExactlyOnceWith(
           expect.objectContaining({
-            model: 'mistral-small-latest',
+            model: 'mistral-5-nano',
             payloadType: 'text',
             errorMessage: String(rejection),
           }),
@@ -1589,7 +1589,7 @@ describe('MistralService', () => {
           }
         ).logProviderError(
           new Error('upstream failure'),
-          'mistral-small-latest',
+          'mistral-5-nano',
           {} as unknown as LlmPayload,
         );
       };
@@ -1597,7 +1597,7 @@ describe('MistralService', () => {
       expect(callLogProviderError).not.toThrow();
       expect(errorSpy).toHaveBeenCalledExactlyOnceWith(
         expect.objectContaining({
-          model: 'mistral-small-latest',
+          model: 'mistral-5-nano',
           payloadType: 'unknown',
           errorMessage: 'upstream failure',
         }),

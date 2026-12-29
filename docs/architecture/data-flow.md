@@ -42,7 +42,7 @@ sequenceDiagram
     Service->>+LLM: send(payload)
     LLM->>LLM: Select configured model and provider
     LLM->>LLM: Retry Logic & Error Handling
-    alt Default Mistral Small model
+    alt Default Mistral model
         LLM->>+Mistral: API Call
         Mistral-->>-LLM: Raw Response
     else Gemini model configured
@@ -82,7 +82,7 @@ sequenceDiagram
 
 ### 6. LLM Integration
 
-`RoutingLLMService.send()` selects the task-specific model and provider from server-side configuration. Both model settings default to `mistral-small-latest`, so the default path calls the Mistral API via `MistralService`; a configured Gemini model instead uses `GeminiService`. The selected provider applies exponential backoff retry on rate limits (up to `LLM_MAX_RETRIES` times), parses the response JSON (repairing with `jsonrepair` if needed), and validates against `LlmResponseSchema`.
+`RoutingLLMService.send()` selects the task-specific model and provider from server-side configuration. The model settings default to `mistral-5-nano` for text and tables and `mistral-5-flash` for images, so the default path calls the Mistral API via `MistralService`; a configured Gemini model instead uses `GeminiService`. The selected provider applies exponential backoff retry on rate limits (up to `LLM_MAX_RETRIES` times), parses the response JSON (repairing with `jsonrepair` if needed), and validates against `LlmResponseSchema`.
 
 ### 7. Response Delivery
 

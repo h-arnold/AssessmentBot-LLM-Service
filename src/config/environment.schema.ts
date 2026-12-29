@@ -35,8 +35,8 @@ export const DEFAULT_API_KEY_PREFIX = 'abt_';
  * @property {string[]} ALLOWED_IMAGE_MIME_TYPES - A comma-separated list of allowed image MIME types, transformed into an array.
  * @property {string} [GEMINI_API_KEY] - The API key for the Google Gemini service. Required only when a configured model (`DEFAULT_TEXT_TABLE_MODEL` / `DEFAULT_IMAGE_MODEL`) routes to the Gemini provider.
  * @property {string} [MISTRAL_API_KEY] - The API key for the Mistral AI service. Required only when a configured model (`DEFAULT_TEXT_TABLE_MODEL` / `DEFAULT_IMAGE_MODEL`) routes to the Mistral provider.
- * @property {string} DEFAULT_TEXT_TABLE_MODEL - The model used for text/table assessment tasks (default: 'mistral-small-latest').
- * @property {string} DEFAULT_IMAGE_MODEL - The model used for image assessment tasks (default: 'mistral-small-latest').
+ * @property {string} DEFAULT_TEXT_TABLE_MODEL - The model used for text/table assessment tasks (default: 'mistral-5-nano').
+ * @property {string} DEFAULT_IMAGE_MODEL - The model used for image assessment tasks (default: 'mistral-5-flash').
  * @property {string} TEXT_REASONING_EFFORT - The abstract reasoning effort for text/table tasks; one of 'off', 'low', 'high', 'max' (default: 'low').
  * @property {string} IMAGE_REASONING_EFFORT - The abstract reasoning effort for image tasks; one of 'off', 'low', 'high', 'max' (default: 'high').
  * @property {boolean} LOG_LLM_CONTENT - When true, raw LLM prompt and response content (which may contain student-derived data) is included in debug logs. Defaults to false to avoid persisting personal data in default deployments.
@@ -69,8 +69,8 @@ export const configObjectSchema = z.object({
     .transform((value) => value.split(',').map((s) => s.trim())),
   GEMINI_API_KEY: z.string().optional(),
   MISTRAL_API_KEY: z.string().optional(),
-  DEFAULT_TEXT_TABLE_MODEL: z.string().default('mistral-small-latest'),
-  DEFAULT_IMAGE_MODEL: z.string().default('mistral-small-latest'),
+  DEFAULT_TEXT_TABLE_MODEL: z.string().default('mistral-5-nano'),
+  DEFAULT_IMAGE_MODEL: z.string().default('mistral-5-flash'),
   TEXT_REASONING_EFFORT: z.enum(ReasoningEffortSchema.options).default('low'),
   IMAGE_REASONING_EFFORT: z.enum(ReasoningEffortSchema.options).default('high'),
   LOG_LLM_CONTENT: z

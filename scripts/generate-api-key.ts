@@ -15,9 +15,8 @@
  * Prints exactly one key to stdout.
  */
 
-// `.ts` extensions are required here: this script is executed directly via
-// `node --experimental-strip-types`, which does not rewrite `.js` import
-// specifiers to `.ts` in this Node toolchain. Do not "correct" these to `.js`.
+// Run this script with `tsx` (see `generate:api-key` in package.json), which
+// resolves the application's `.js` import specifiers to their `.ts` sources.
 import { generateApiKey } from '../src/common/utils/crypto.utilities.ts';
 import { DEFAULT_API_KEY_PREFIX } from '../src/config/environment.schema.ts';
 

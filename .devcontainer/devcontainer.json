@@ -9,7 +9,16 @@
     "ghcr.io/devcontainers/features/git:1": {},
     "ghcr.io/devcontainers/features/github-cli:1": {},
     // We need java for the SonarQube VSCode Extension
-    "ghcr.io/devcontainers/features/java:1": {}
+    "ghcr.io/devcontainers/features/java:1": {},
+    // Official devcontainer feature for Terraform (installs the latest CLI,
+    // tflint, and recommends the HashiCorp Terraform VSCode extension).
+    // terragrunt is defaulted to latest by the feature, so disable it to stay
+    // minimal.
+    "ghcr.io/devcontainers/features/terraform:1": {
+      "version": "latest",
+      "tflint": "latest",
+      "terragrunt": "none"
+    }
   },
   "postCreateCommand": "curl -fsSL https://opencode.ai/install | bash",
   // Install dependencies and build the project every time the container starts.
@@ -41,7 +50,8 @@
         "Orta.vscode-jest",
         "streetsidesoftware.code-spell-checker",
         "mermaidchart.vscode-mermaid-chart",
-        "GitHub.vscode-pull-request-github"
+        "GitHub.vscode-pull-request-github",
+        "hashicorp.terraform"
       ]
     }
   },

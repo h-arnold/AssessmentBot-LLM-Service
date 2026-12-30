@@ -1,0 +1,6 @@
+# An example backend config where the details of the AWS bucket that stores the terraform state is stored and .gitignored so you don't accidentally commit it.
+# IMPORTANT: for this backend config to be used, you must run terraform init with the flag `-backend-config=backend.hcl`
+bucket  = "your-actual-bucket-name" # Name of the AWS bucket
+key     = "assessmentbot/terraform.tfstate" # Name of the state file stored in the AWS bucket.
+region  = "eu-west-2"
+encrypt = true

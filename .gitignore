@@ -34,3 +34,11 @@ coverage/
 
 # OpenCode scratchpad
 .opencode/scratchpad/
+
+# Terraform Gubbins
+
+.terraform/
+*.tfstate
+*.tfstate.backup
+terraform.tfvars
+backend.hcl

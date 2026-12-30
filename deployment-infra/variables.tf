@@ -3,6 +3,14 @@ variable "aws_region" {
   default = "eu-west-2"
 }
 
+variable "default_tags" {
+  description = "Tags applied to every taggable resource via the AWS provider's default_tags block. Resource-level tags override these on key conflict."
+  type        = map(string)
+  default = {
+    AssessmentBot-LLM-Service = "true"
+  }
+}
+
 variable "aws_account_id" {
   type      = string
   sensitive = true

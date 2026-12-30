@@ -86,7 +86,7 @@ export const configObjectSchema = z.object({
   THROTTLER_TTL: z.coerce.number().int().min(0).default(10000),
   UNAUTHENTICATED_THROTTLER_LIMIT: z.coerce.number().int().min(0).default(10),
   AUTHENTICATED_THROTTLER_LIMIT: z.coerce.number().int().min(0).default(90), // A full 3 activities from a full class of submissions at once.
-  LLM_BACKOFF_BASE_MS: z.coerce.number().int.example().min(100).default(1000), // Minimum 100ms, default 1 second
+  LLM_BACKOFF_BASE_MS: z.coerce.number().int().min(100).default(1000), // Minimum 100ms, default 1 second
   LLM_MAX_RETRIES: z.coerce.number().int().min(0).default(3), // Default 3 retries
   LOG_FILE: z.string().optional(),
 });

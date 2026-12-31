@@ -1,51 +1,25 @@
 # Handles the creation/updating of secrets used by the App Runner instance.
-# Each secret needs a container resource (aws_secretsmanager_secret) and a secret version (aws_secretsmanager_secret_version) which contains the actual string value of the secret.
+# As creating a secret in secrets manager in AWS costs $0.40USD/month, I've gone for an SSM Parameter instead as I don't need automatic key rotation (I'm storing fixed API keys) and that is free.
 
 # Assessment Bot API Key
 
-resource "aws_secretsmanager_secret" "assessment_bot_api_key" {
-  name                    = "assessment-bot-api-key"
-  recovery_window_in_days = 0 # Means that the secret gets force-deleted on terraform destroy
+resource "aws_ssm_parameter" "assessmentbot_api_keys" {
+  name             = "assessmentbot-api-keys"
+  type             = "SecureString"
+  value_wo         = var.assessment_bot_api_keys # Use this so that the API key is never stored in the state file
+  value_wo_version = 1                           # Bump this to rotate the value.
 }
 
-
-resource "aws_secretsmanager_secret_version" "assessment_bot_api_key" {
-  secret_id     = aws_secretsmanager_secret.assessment_bot_api_key.id
-  secret_string = var.assessment_bot_api_key
+resource "aws_ssm_parameter" "mistral_api_key" {
+  name             = "mistral-api-key"
+  type             = "SecureString"
+  value_wo         = var.mistral_api_key # Use this so that the API key is never stored in the state file
+  value_wo_version = 1                   # Bump this to rotate the value.
 }
 
-# Mistral API Key
-
-resource "aws_secretsmanager_secret" "mistral_api_key" {
-  name                    = "mistral-api-key"
-  recovery_window_in_days = 0 # Means that the secret gets force-deleted on terraform destroy
-}
-
-resource "aws_secretsmanager_secret_version" "mistral_api_key" {
-  secret_id     = aws_secretsmanager_secret.mistral_api_key.id
-  secret_string = var.mistral_api_key
-}
-
-# Gemini API Key
-
-resource "aws_secretsmanager_secret" "gemini_api_key" {
-  name                    = "gemini-api-key"
-  recovery_window_in_days = 0 # Means that the secret gets force-deleted on terraform destroy
-}
-
-resource "aws_secretsmanager_secret_version" "gemini_api_key" {
-  secret_id     = aws_secretsmanager_secret.gemini_api_key.id
-  secret_string = var.gemini_api_key
-}
-
-output "assessment_bot_api_key_arn" {
-  value = aws_secretsmanager_secret.assessment_bot_api_key.arn
-}
-
-output "mistral_api_key_arn" {
-  value = aws_secretsmanager_secret.mistral_api_key.arn
-}
-
-output "gemini_api_key_arn" {
-  value = aws_secretsmanager_secret.gemini_api_key.arn
+resource "aws_ssm_parameter" "gemini_api_key" {
+  name             = "gemini-api-key"
+  type             = "SecureString"
+  value_wo         = var.gemini_api_key # Use this so that the API key is never stored in the state file
+  value_wo_version = 1                  # Bump this to rotate the value.
 }

@@ -22,7 +22,9 @@
       "terragrunt": "none"
     }
   },
-  "postCreateCommand": "curl -fsSL https://opencode.ai/install | bash",
+  // Install direnv and hook it into interactive bash shells, so that
+  // deployment-infra/.envrc loads the repo-root .env as TF_VAR_* variables.
+  "postCreateCommand": "curl -fsSL https://opencode.ai/install | bash && apt-get update && apt-get install -y direnv && echo 'eval \"$(direnv hook bash)\"' >> /root/.bashrc",
   // Install dependencies and build the project every time the container starts.
   "postStartCommand": "sudo apt update && sudo apt install -y file && npm install && npm run build",
   // Forward port 3000 for the NestJS application

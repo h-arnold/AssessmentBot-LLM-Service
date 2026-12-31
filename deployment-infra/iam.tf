@@ -23,7 +23,7 @@ module "app_runner_iam_role" {
 
   }
   policies = {
-    secrets = "arn:aws:iam::aws:policy/AWSSecretsManagerClientReadOnlyAccess"
+    secrets = "ssm:GetParameter"
   }
 
   tags = {
